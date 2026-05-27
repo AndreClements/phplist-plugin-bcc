@@ -1,0 +1,18 @@
+0.2.0 — 2026-05-27
+    Per-campaign BCC support via a new "BCC" tab in the campaign editor.
+    Existing global "BCC addresses" setting kept as a configurable fallback
+    default for campaigns that leave the per-campaign field blank.
+    New checkbox in the per-campaign tab to opt out of the global default
+    entirely for a specific campaign.
+    Non-campaign mails (subscribe confirmations, password resets, system
+    notifications) are no longer BCC'd — only campaign sends apply BCC.
+    Per-campaign BCC tab UI surfaces the active global default when the
+    per-campaign field is blank, so the inheritance behaviour is visible
+    at the point of authoring rather than a silent fallback.
+    Invalid-only per-campaign lists are logged to phpList's event log and
+    do not silently inherit the global default.
+    Added $documentationUrl so the Manage Plugins page links to the README.
+
+0.1.0 — 2026-05-27
+    Initial release. Single global "BCC addresses" setting; applied via
+    PHPMailer's addBCC() on every outgoing message.
